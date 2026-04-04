@@ -50,49 +50,20 @@ body::before {
 .page-shell {
   width: min(100%, 1100px);
   margin: 0 auto;
-  padding: 56px 20px 72px;
-}
-
-.masthead {
-  margin-bottom: 28px;
-}
-
-.masthead__eyebrow {
-  margin: 0 0 10px;
-  color: var(--accent);
-  font-size: 0.95rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.masthead h1 {
-  margin: 0;
-  font-family: "Russo One", sans-serif;
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.masthead__copy {
-  width: min(100%, 660px);
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.55;
+  padding: 28px 20px 56px;
 }
 
 .checklist-form {
   display: grid;
-  gap: 24px;
+  gap: 16px;
 }
 
 .panel {
   position: relative;
   overflow: hidden;
-  padding: 28px;
+  padding: 20px 22px 18px;
   border: 1px solid var(--line-strong);
-  border-radius: 28px;
+  border-radius: 22px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 32%),
     linear-gradient(135deg, rgba(217, 191, 115, 0.07), transparent 38%),
@@ -103,58 +74,27 @@ body::before {
 .panel::before {
   content: "";
   position: absolute;
-  inset: 14px;
+  inset: 10px;
   border: 1px solid rgba(225, 208, 150, 0.08);
-  border-radius: 20px;
+  border-radius: 16px;
   pointer-events: none;
-}
-
-.panel__topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.panel__stamp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid rgba(217, 191, 115, 0.38);
-  border-radius: 999px;
-  background: rgba(217, 191, 115, 0.08);
-  color: var(--accent);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.panel__stamp--muted {
-  color: var(--muted);
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
 }
 
 .identity-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 28px;
+  gap: 12px 18px;
+  margin-bottom: 18px;
 }
 
 .field-line {
   display: grid;
-  gap: 10px;
+  gap: 6px;
 }
 
 .field-line span {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -162,14 +102,14 @@ body::before {
 
 .field-line input {
   width: 100%;
-  padding: 0 0 12px;
+  padding: 0 0 8px;
   border: 0;
   border-bottom: 2px solid rgba(217, 191, 115, 0.28);
   outline: none;
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 1.08rem;
+  font-size: 1rem;
 }
 
 .field-line input::placeholder {
@@ -181,7 +121,7 @@ body::before {
 }
 
 .check-section + .check-section {
-  margin-top: 28px;
+  margin-top: 18px;
 }
 
 .check-section__heading {
@@ -189,15 +129,15 @@ body::before {
   justify-content: space-between;
   gap: 16px;
   align-items: end;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
 
 .check-section__heading p:first-child {
   margin: 0;
   font-family: "Russo One", sans-serif;
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: clamp(1rem, 2vw, 1.2rem);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -205,7 +145,7 @@ body::before {
 .check-section__heading p:last-child {
   margin: 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.86rem;
 }
 
 .checklist {
@@ -218,27 +158,45 @@ body::before {
 .check-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 18px;
+  gap: 10px;
   align-items: center;
-  padding: 16px 0;
+  padding: 10px 0;
   border-bottom: 1px dashed var(--line);
 }
 
 .check-row__text {
   display: grid;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  min-width: 0;
 }
 
 .check-row__text p {
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.25;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 0.98rem;
+  line-height: 1.15;
+}
+
+.check-row__text p::after {
+  content: "................................................................................................................................";
+  flex: 1 1 auto;
+  min-width: 14px;
+  overflow: hidden;
+  color: rgba(225, 208, 150, 0.38);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
 }
 
 .check-row__text span {
   color: var(--accent);
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -249,13 +207,13 @@ body::before {
 }
 
 .check-box {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   display: inline-grid;
   place-items: center;
   border: 2px solid rgba(217, 191, 115, 0.42);
-  border-radius: 10px;
+  border-radius: 8px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.12));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
   cursor: pointer;
@@ -264,10 +222,10 @@ body::before {
 
 .check-box::after {
   content: "";
-  width: 10px;
-  height: 16px;
-  border-right: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  width: 8px;
+  height: 13px;
+  border-right: 2px solid transparent;
+  border-bottom: 2px solid transparent;
   transform: rotate(42deg) translate(-1px, -1px);
   transition: border-color 140ms ease;
 }
@@ -292,10 +250,10 @@ body::before {
 .footer-strip {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
+  gap: 12px;
   align-items: end;
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
 }
 
@@ -305,18 +263,18 @@ body::before {
 
 .status-box {
   min-width: 138px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border: 1px solid rgba(217, 191, 115, 0.24);
-  border-radius: 18px;
+  border-radius: 14px;
   background: rgba(217, 191, 115, 0.07);
   text-align: right;
 }
 
 .status-box span {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -324,24 +282,24 @@ body::before {
 
 .status-box strong {
   font-family: "Russo One", sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   letter-spacing: 0.04em;
 }
 
 .action-bar {
   display: flex;
-  gap: 14px;
+  gap: 10px;
   justify-content: flex-end;
   flex-wrap: wrap;
 }
 
 .action-button {
   min-width: 170px;
-  padding: 14px 20px;
+  padding: 12px 18px;
   border: 1px solid transparent;
-  border-radius: 16px;
+  border-radius: 12px;
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -378,20 +336,19 @@ body::before {
 
 @media (max-width: 760px) {
   .page-shell {
-    padding: 28px 14px 56px;
+    padding: 16px 12px 40px;
   }
 
   .panel {
-    padding: 18px;
-    border-radius: 22px;
+    padding: 14px;
+    border-radius: 18px;
   }
 
   .panel::before {
-    inset: 10px;
-    border-radius: 16px;
+    inset: 8px;
+    border-radius: 14px;
   }
 
-  .panel__topline,
   .check-section__heading,
   .footer-strip {
     grid-template-columns: 1fr;
@@ -408,7 +365,25 @@ body::before {
   }
 
   .check-row {
-    gap: 12px;
+    align-items: start;
+    gap: 8px;
+  }
+
+  .check-row__text {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .check-row__text p {
+    display: block;
+  }
+
+  .check-row__text p::after {
+    display: none;
+  }
+
+  .check-row__text span {
+    font-size: 0.8rem;
   }
 
   .action-bar {
