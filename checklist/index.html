@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Польовий чеклист борта</title>
+  <meta
+    name="description"
+    content="Польовий military-style чеклист для перевірки борта перед виїздом або вильотом."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Russo+One&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <p class="masthead__eyebrow">UA AIRFRAME / FIELD OPS</p>
+      <h1>Передпольотний чеклист</h1>
+      <p class="masthead__copy">
+        Швидка контрольна карта з відмітками для перевірки заліза, електроніки та готовності борта.
+      </p>
+    </header>
+
+    <form id="checklistForm" class="checklist-form">
+      <section id="captureRoot" class="panel">
+        <div class="panel__topline">
+          <span class="panel__stamp">CHECK READY</span>
+          <span class="panel__stamp panel__stamp--muted">AVIATION FORMAT</span>
+        </div>
+
+        <div class="identity-grid">
+          <label class="field-line" for="boardNumber">
+            <span>Бортовий номер</span>
+            <input id="boardNumber" name="boardNumber" type="text" autocomplete="off" placeholder="Вкажіть номер">
+          </label>
+
+          <label class="field-line" for="baseNumber">
+            <span>Номер бази</span>
+            <input id="baseNumber" name="baseNumber" type="text" autocomplete="off" placeholder="Вкажіть базу">
+          </label>
+        </div>
+
+        <section class="check-section" aria-labelledby="hardwareTitle">
+          <div class="check-section__heading">
+            <p id="hardwareTitle">Стан заліза</p>
+            <p>Фізичний стан вузлів і кріплень</p>
+          </div>
+
+          <ol class="checklist">
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Роз'єми RJ45, XT30, камери</p>
+                <span>Проклеєні</span>
+              </div>
+              <input class="check-input" id="item-01" type="checkbox">
+              <label class="check-box" for="item-01" aria-label="Роз'єми RJ45, XT30, камери"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Дріт живлення DC-DC</p>
+                <span>Замотаний</span>
+              </div>
+              <input class="check-input" id="item-02" type="checkbox">
+              <label class="check-box" for="item-02" aria-label="Дріт живлення DC-DC"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Дріт підміни координат</p>
+                <span>Замотаний</span>
+              </div>
+              <input class="check-input" id="item-03" type="checkbox">
+              <label class="check-box" for="item-03" aria-label="Дріт підміни координат"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Політний контролер</p>
+                <span>Прошитий</span>
+              </div>
+              <input class="check-input" id="item-04" type="checkbox">
+              <label class="check-box" for="item-04" aria-label="Політний контролер"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Ethernet та DC на Starlink</p>
+                <span>У Snakeskin</span>
+              </div>
+              <input class="check-input" id="item-05" type="checkbox">
+              <label class="check-box" for="item-05" aria-label="Ethernet та DC на Starlink"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>3Д-друк</p>
+                <span>Без пошкоджень</span>
+              </div>
+              <input class="check-input" id="item-06" type="checkbox">
+              <label class="check-box" for="item-06" aria-label="3Д-друк"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>QS8 роз'єми живлення</p>
+                <span>Цілі та чисті</span>
+              </div>
+              <input class="check-input" id="item-07" type="checkbox">
+              <label class="check-box" for="item-07" aria-label="QS8 роз'єми живлення"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Застібки колін</p>
+                <span>Тримають міцно</span>
+              </div>
+              <input class="check-input" id="item-08" type="checkbox">
+              <label class="check-box" for="item-08" aria-label="Застібки колін"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Наявність велкро-фіксаторів</p>
+                <span>6 штук</span>
+              </div>
+              <input class="check-input" id="item-09" type="checkbox">
+              <label class="check-box" for="item-09" aria-label="Наявність велкро-фіксаторів"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Стан пропелерів</p>
+                <span>Без серйозних сколів</span>
+              </div>
+              <input class="check-input" id="item-10" type="checkbox">
+              <label class="check-box" for="item-10" aria-label="Стан пропелерів"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Перекіс пропелерів</p>
+                <span>Відсутній</span>
+              </div>
+              <input class="check-input" id="item-11" type="checkbox">
+              <label class="check-box" for="item-11" aria-label="Перекіс пропелерів"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Люфт пропелерів</p>
+                <span>Відсутній</span>
+              </div>
+              <input class="check-input" id="item-12" type="checkbox">
+              <label class="check-box" for="item-12" aria-label="Люфт пропелерів"></label>
+            </li>
+          </ol>
+        </section>
+
+        <section class="check-section" aria-labelledby="electronicsTitle">
+          <div class="check-section__heading">
+            <p id="electronicsTitle">Стан електроніки</p>
+            <p>Зв'язок, телеметрія та реакція систем</p>
+          </div>
+
+          <ol class="checklist">
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Виходить на зв'язок</p>
+                <span>Так</span>
+              </div>
+              <input class="check-input" id="item-13" type="checkbox">
+              <label class="check-box" for="item-13" aria-label="Виходить на зв'язок"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Камера дає обидва відео і реагує на команди</p>
+                <span>Так</span>
+              </div>
+              <input class="check-input" id="item-14" type="checkbox">
+              <label class="check-box" for="item-14" aria-label="Камера дає обидва відео і реагує на команди"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Mavlink і телеметрія</p>
+                <span>Зелене</span>
+              </div>
+              <input class="check-input" id="item-15" type="checkbox">
+              <label class="check-box" for="item-15" aria-label="Mavlink і телеметрія"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Starlink GPS</p>
+                <span>Зелене</span>
+              </div>
+              <input class="check-input" id="item-16" type="checkbox">
+              <label class="check-box" for="item-16" aria-label="Starlink GPS"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Всі мотори пищать</p>
+                <span>Так</span>
+              </div>
+              <input class="check-input" id="item-17" type="checkbox">
+              <label class="check-box" for="item-17" aria-label="Всі мотори пищать"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Сервоприводи бачать вантаж</p>
+                <span>Так</span>
+              </div>
+              <input class="check-input" id="item-18" type="checkbox">
+              <label class="check-box" for="item-18" aria-label="Сервоприводи бачать вантаж"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Сервоприводи скидають вантаж</p>
+                <span>Так</span>
+              </div>
+              <input class="check-input" id="item-19" type="checkbox">
+              <label class="check-box" for="item-19" aria-label="Сервоприводи скидають вантаж"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Стан уні</p>
+                <span>"NO FIX" або "3D FIX"</span>
+              </div>
+              <input class="check-input" id="item-20" type="checkbox">
+              <label class="check-box" for="item-20" aria-label="Стан уні"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Нахил борта вперед</p>
+                <span>На авіагоризонті нахил вперед</span>
+              </div>
+              <input class="check-input" id="item-21" type="checkbox">
+              <label class="check-box" for="item-21" aria-label="Нахил борта вперед"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Нахил борта праворуч</p>
+                <span>На авіагоризонті нахил праворуч</span>
+              </div>
+              <input class="check-input" id="item-22" type="checkbox">
+              <label class="check-box" for="item-22" aria-label="Нахил борта праворуч"></label>
+            </li>
+            <li class="check-row">
+              <div class="check-row__text">
+                <p>Поворот борта за годинниковою стрілкою</p>
+                <span>Рух компаса за годинниковою стрілкою</span>
+              </div>
+              <input class="check-input" id="item-23" type="checkbox">
+              <label class="check-box" for="item-23" aria-label="Поворот борта за годинниковою стрілкою"></label>
+            </li>
+          </ol>
+        </section>
+
+        <div class="footer-strip">
+          <label class="field-line field-line--wide" for="inspectorName">
+            <span>Перевірив</span>
+            <input id="inspectorName" name="inspectorName" type="text" autocomplete="off" placeholder="Ім'я та позивний">
+          </label>
+
+          <div class="status-box" aria-live="polite">
+            <span>Готовність</span>
+            <strong><span id="completedCount">0</span>/<span id="totalCount">0</span></strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="action-bar">
+        <button id="screenshotButton" class="action-button action-button--primary" type="button">
+          Скриншот
+        </button>
+        <button class="action-button action-button--secondary" type="reset">
+          Очистити
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
