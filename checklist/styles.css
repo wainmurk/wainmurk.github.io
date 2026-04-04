@@ -30,7 +30,7 @@ body {
   color: var(--text);
   background:
     radial-gradient(circle at top left, rgba(133, 104, 42, 0.22), transparent 28%),
-    radial-gradient(circle at 80% 18%, rgba(92, 109, 53, 0.22), transparent 22%),
+    radial-gradient(circle at 80% 18%, rgba(92, 109, 53, 0.22), transparent 25%),
     linear-gradient(180deg, #25291f 0%, #171a14 56%, #131610 100%);
   font-family: "Roboto Condensed", sans-serif;
 }
@@ -262,28 +262,31 @@ body::before {
 }
 
 .status-box {
-  min-width: 138px;
+  min-width: 176px;
   padding: 10px 12px;
   border: 1px solid rgba(217, 191, 115, 0.24);
   border-radius: 14px;
   background: rgba(217, 191, 115, 0.07);
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.status-box span {
-  display: block;
-  margin-bottom: 4px;
+.status-box__label {
   color: var(--muted);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.status-box strong {
+.status-box__value {
   font-family: "Russo One", sans-serif;
   font-size: 1.05rem;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .action-bar {
@@ -361,7 +364,7 @@ body::before {
   }
 
   .status-box {
-    text-align: left;
+    min-width: 0;
   }
 
   .check-row {
