@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чек-лист: Вампір</title>
+<link rel="stylesheet" href="base.css">
+<script src="core.js"></script>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px;background:var(--side);color:var(--side-text);border-bottom:3px solid var(--brand)}
+@media(min-width:901px){html{scroll-padding-top:80px}header{position:sticky;top:0;z-index:10;height:67px}}
+header h1{font-size:19px;color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start;max-width:1280px;margin:0 auto;padding:20px 24px 40px}
+.list{display:grid;gap:20px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:4px 0 20px}
+.side{position:sticky;top:87px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 107px);height:calc(100dvh - 107px);min-width:0}
+.side .banner{display:block;padding:16px 20px}
+.side .banner-status{font-size:21px}
+.side .banner-status::before{width:36px;height:36px;font-size:20px}
+.preview{flex:1;min-height:0;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.preview summary{display:none;min-height:44px;padding:11px 16px;font-weight:600;cursor:pointer}
+.preview-text{padding:16px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--mono)}
+.actions{display:flex;gap:10px}
+.actions .primary{flex:1}
+@media(max-width:900px){
+  html{scroll-padding-bottom:84px}
+  .layout{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:12px 12px 0}
+  .side{display:contents}
+  .side .banner{order:-1}
+  .preview{order:1;flex:none;overflow:visible}
+  .preview summary{display:list-item}
+  .preview-text{border-top:1px solid var(--line)}
+  .actions{order:2;position:sticky;bottom:0;z-index:10;margin:0 -12px;padding:10px 12px;background:var(--surface);border-top:1px solid var(--line)}
+  .list{gap:14px}
+  .card{padding:4px 14px}
+  header{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<form id="checklistForm" autocomplete="off" novalidate>
+<header><h1>Чек-лист: Вампір</h1><button id="themeToggle" class="theme-btn" type="button" aria-label="Змінити тему">◐</button></header>
+<div class="layout">
+<div class="list">
+<section class="card" aria-labelledby="dataTitle">
+<div class="card-head"><h2 id="dataTitle">Дані борта</h2></div>
+<div class="fields">
+<label class="field" for="boardNumber"><span>Бортовий номер</span><input id="boardNumber" type="text" autocomplete="off" placeholder="Номер"></label>
+<label class="field" for="baseNumber"><span>Номер бази</span><input id="baseNumber" type="text" autocomplete="off" placeholder="База"></label>
+<label class="field" for="inspectorName"><span>Перевірив</span><input id="inspectorName" type="text" autocomplete="off" placeholder="Позивний"></label>
+</div>
+</section>
+<section class="card" id="hardware" aria-labelledby="hardwareTitle">
+<div class="card-head"><h2 id="hardwareTitle">Стан заліза</h2><span data-count-section="hw"></span></div>
+<div data-section="hw"></div>
+</section>
+<section class="card" id="electronics" aria-labelledby="electronicsTitle">
+<div class="card-head"><h2 id="electronicsTitle">Стан електроніки</h2><span data-count-section="el"></span></div>
+<div data-section="el"></div>
+</section>
+</div>
+<div class="side">
+<div class="banner">
+<span class="banner-label">Готовність</span>
+<strong class="banner-status" data-status aria-live="polite">Очікування</strong>
+<span class="banner-count" data-count></span>
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+</div>
+<details class="preview" id="previewBox" open>
+<summary>Текст для копіювання</summary>
+<div class="preview-scroll" role="region" aria-label="Текст для копіювання"><div class="preview-text" data-preview></div></div>
+</details>
+<div class="actions">
+<button id="resetButton" type="button">Очистити</button>
+<button id="copyButton" class="primary" type="button">Скопіювати текст</button>
+</div>
+</div>
+</div>
+</form>
+<script>
+(function () {
+  var box = document.getElementById('previewBox');
+  var narrow = window.matchMedia('(max-width:900px)');
+  function sync() { box.open = !narrow.matches; }
+  if (narrow.addEventListener) narrow.addEventListener('change', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
