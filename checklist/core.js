@@ -6,20 +6,20 @@
       ["Всі роз'єми (FC, RPi, Switch, BEC тощо)", 'Зафіксовані'],
       ['Дроти та кабелі зовнішні і внутрішні (PWR, Ethernet тощо)', 'Захищені'],
       ['RPi, Switch, BEC', 'Лаковані'],
-      ['Прошивка FC', 'Оновлена'],
       ['Деталі 3D-друку', 'Без дефектів'],
       ["Роз'єми живлення (QS8)", 'Цілі та чисті'],
       ['Застібки промінів', 'Тримають міцно'],
       ['Наявність (6 шт.) і стан велкро-фіксаторів', 'Відповідають нормі'],
-      ['Стан і фіксація пропелерів', 'Відповідають нормі'],
-      ['Перекіс пропелерів', 'Відсутній'],
+      ['Стан, фіксація і перекіс пропелерів', 'В межах допуску'],
       ['Мотори (6 шт.)', 'Обертаються вільно без перешкод'],
-      ['Стан скидів і комплект фіксаторів', 'Відповідають нормі']
+      ['Стан скидів і комплект фіксаторів', 'Відповідають нормі'],
+      ['Конструкція і кріплення шасі і кошика', 'Без видимих дефектів']
     ] },
     { id: 'el', title: 'Стан електроніки', items: [
       ["Борт виходить на зв'язок", 'Так'],
       ['Камера дає обидва відео і реагує на команди', 'Так'],
       ['Mavlink і телеметрія', 'Зелене'],
+      ['Прошивка FC', 'Оновлена'],
       ['Прошивка RPi оновлена і актуалізована', 'Так'],
       ['Всі мотори пищать', 'Так'],
       ['Сервоприводи працюють без збоїв', 'Так'],
@@ -48,6 +48,7 @@
   } catch (e) { /* сховище недоступне */ }
 
   var form, toast, toastTimer, dialog, dialogText;
+  var commentTimer;
   var copyRun = 0;
 
   function all(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
@@ -117,6 +118,9 @@
     });
     lines.push('Дата: ' + formatDate(new Date()));
     lines.push('Готовність: ' + getState().done + '/' + total);
+    // Коментар необов'язковий: порожній у текст не потрапляє.
+    var comment = fieldValue('comment');
+    if (comment) lines.push('', comment);
     SECTIONS.forEach(function (section) {
       lines.push('', section.title);
       section.items.forEach(function (item) {
@@ -206,10 +210,10 @@
 
   function reset() {
     var filled = getState().done > 0 || FIELDS.some(function (field) {
-      var input = document.getElementById(field[0]);
-      return input && input.value !== '';
-    });
+      return fieldValue(field[0]) !== '';
+    }) || fieldValue('comment') !== '';
     if (filled && !window.confirm('Очистити чек-лист і дані борта?')) return;
+    clearTimeout(commentTimer);
     form.reset();
     copyRun += 1;
     hideToast();
@@ -263,7 +267,13 @@
       }
     });
     form.addEventListener('input', update);
+    // Перехід в інше вікно не викликає change, тому коментар копіюємо після паузи в наборі.
+    on('comment', 'input', function () {
+      clearTimeout(commentTimer);
+      commentTimer = setTimeout(function () { if (getState().complete) copy(); }, 500);
+    });
     form.addEventListener('change', function () {
+      clearTimeout(commentTimer);
       update();
       // Невелика затримка: фокус встигає перейти далі до запасного способу копіювання.
       if (getState().complete) setTimeout(function () { if (getState().complete) copy(); }, 0);
